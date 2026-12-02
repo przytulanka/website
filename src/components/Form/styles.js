@@ -87,7 +87,7 @@ export const TextArea = styled.textarea`
 `;
 
 export const Send = styled.button`
-	margin: 0 0 2em 0;
+	margin: 0 0 1.5em;
 	padding: 1em 6em;
 	color: ${({ theme }) => theme.color.bright};
 	font: inherit;
@@ -96,4 +96,19 @@ export const Send = styled.button`
 	border: none;
 	border-radius: 1em;
 	cursor: pointer;
+
+	&:disabled {
+		cursor: not-allowed;
+		opacity: 0.6;
+	}
+`;
+
+export const RodoNote = styled.p`
+	max-width: 720px;
+	margin: 0 auto;
+	padding: 0 1em;
+	color: #555;
+	font-size: 0.75em;
+	line-height: 1.5;
+	text-align: center;
 `;

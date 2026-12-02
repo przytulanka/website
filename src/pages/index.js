@@ -9,7 +9,7 @@ import Contact from 'views/Contact';
 
 const IndexPage = () => (
 	<>
-		<SEO />
+		<SEO pathname="/" />
 		<Hero />
 		<Newsfeed id="newsfeed" />
 		<About id="about" />

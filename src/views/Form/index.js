@@ -5,21 +5,21 @@ import { graphql, useStaticQuery } from 'gatsby';
 import Form from 'components/Form';
 import { SectionWrapper, SectionTitle } from 'components/Share';
 
-const About = ({ id }) => {
+const FormView = ({ id }) => {
 	const { form } = useStaticQuery(graphql`
-    {
-      form: markdownRemark(frontmatter: { type: { eq: "pageForm" } }) {
-        frontmatter {
-          title
-          color
-        }
-      }
-    }
-  `);
+		{
+			form: markdownRemark(frontmatter: { type: { eq: "pageForm" } }) {
+				frontmatter {
+					title
+					color
+				}
+			}
+		}
+	`);
 
 	return (
 		<SectionWrapper id={id}>
-			<SectionTitle bg={form.frontmatter.color}>
+			<SectionTitle as="h1" bg={form.frontmatter.color}>
 				{form.frontmatter.title}
 			</SectionTitle>
 			<Form />
@@ -27,8 +27,8 @@ const About = ({ id }) => {
 	);
 };
 
-About.propTypes = {
+FormView.propTypes = {
 	id: PropTypes.string.isRequired,
 };
 
-export default About;
+export default FormView;

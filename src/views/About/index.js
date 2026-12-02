@@ -10,37 +10,40 @@ import { Wrapper, StyledText, SliderWrapper } from './styles';
 
 const About = ({ id }) => {
 	const { info, quote } = useStaticQuery(graphql`
-    {
-      info: markdownRemark(frontmatter: { type: { eq: "pageAbout" } }) {
-        rawMarkdownBody
-        frontmatter {
-          title
-          color
-          images {
-            id
-            childImageSharp {
-              fluid(maxWidth: 1000, quality: 30) {
-                ...GatsbyImageSharpFluid
-              }
-            }
-          }
-        }
-      }
-      quote: markdownRemark(frontmatter: { type: { eq: "quote" } }) {
-        rawMarkdownBody
-        frontmatter {
-          author
-        }
-      }
-    }
-  `);
+		{
+			info: markdownRemark(frontmatter: { type: { eq: "pageAbout" } }) {
+				html
+				frontmatter {
+					title
+					color
+					images {
+						id
+						childImageSharp {
+							fluid(maxWidth: 1000, quality: 75) {
+								...GatsbyImageSharpFluid_withWebp
+							}
+						}
+					}
+				}
+			}
+			quote: markdownRemark(frontmatter: { type: { eq: "quote" } }) {
+				rawMarkdownBody
+				frontmatter {
+					author
+				}
+			}
+		}
+	`);
 	const { title, color, images } = info.frontmatter;
 
 	return (
 		<>
 			<Wrapper as={SectionWrapper} id={id} bg={uppercaseFirstChar(color)}>
 				<SectionTitle bg={color}>{title}</SectionTitle>
-				<StyledText as={SectionText}>{info.rawMarkdownBody}</StyledText>
+				<StyledText
+					as={SectionText}
+					dangerouslySetInnerHTML={{ __html: info.html }}
+				/>
 				<SliderWrapper>
 					<Slider images={images} type="about" />
 				</SliderWrapper>

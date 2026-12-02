@@ -1,14 +1,25 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
-import { Wrapper, Title, Text } from './styles';
+import { Wrapper, Title, Trigger, Text } from './styles';
 
 const Collapse = ({ id, title, color, text, isOpen, click }) => (
 	<Wrapper bg={color} isOpen={isOpen} id={id}>
-		<Title isOpen={isOpen} onClick={() => click(title, id)}>
-			{title}
+		<Title isOpen={isOpen}>
+			<Trigger
+				type="button"
+				aria-expanded={isOpen}
+				aria-controls={`${id}-panel`}
+				onClick={() => click(title, id)}
+			>
+				{title}
+			</Trigger>
 		</Title>
-		<Text isOpen={isOpen} dangerouslySetInnerHTML={{ __html: text }} />
+		<Text
+			id={`${id}-panel`}
+			isOpen={isOpen}
+			dangerouslySetInnerHTML={{ __html: text }}
+		/>
 	</Wrapper>
 );
 

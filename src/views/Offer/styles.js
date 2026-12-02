@@ -14,6 +14,7 @@ export const Wrapper = styled.div`
 		position: absolute;
 		border: 5px solid;
 		content: '';
+		pointer-events: none;
 	}
 
 	&::before {

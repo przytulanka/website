@@ -18,27 +18,38 @@ export const Wrapper = styled.div`
 	}
 `;
 
-export const Title = styled.h3`
+export const Title = styled.h2`
+	position: relative;
+	margin: 0;
 	font-size: 1.2em;
+	text-align: center;
+	${({ theme, isOpen }) => isOpen
+		&& `
+		&::after {
+			content: '';
+			position: absolute;
+			background-color: ${theme.color.green};
+			height: 3px;
+			width: 50%;
+			margin: 0 auto;
+			left: 0;
+			right: 0;
+			bottom: 0;
+		}
+	`}
+`;
+
+export const Trigger = styled.button`
+	display: block;
+	width: 100%;
 	margin: 0;
 	padding: 1em 0;
+	color: inherit;
+	font: inherit;
 	text-align: center;
-	position: relative;
+	background: transparent;
+	border: none;
 	cursor: pointer;
-	${({ theme, isOpen }) => isOpen
-    && `
-		&::after {
-		content: '';
-		position: absolute;
-		background-color: ${theme.color.green};
-		height: 3px;
-		width: 50%;
-		margin: 0 auto;
-		left: 0;
-		right: 0;
-		bottom: 0;
-	}
-	`}
 `;
 
 export const Text = styled.div`

@@ -34,6 +34,15 @@ const ConditionalLink = ({ to, className, children, click }) => {
 		);
 	}
 
+	// mailto: / tel: links - open in native handler without spawning a blank tab
+	if (to && (to.startsWith('mailto:') || to.startsWith('tel:'))) {
+		return (
+			<a onClick={click} href={to} className={className}>
+				{children}
+			</a>
+		);
+	}
+
 	// default outer link
 	return (
 		<a

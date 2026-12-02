@@ -142,32 +142,6 @@ collections:
           - label: Treść
             name: body
             widget: markdown
-      - label: Cennik - kolejność
-        name: pagePricing
-        file: content/pages/cennik/index.md
-        fields:
-          - label: Typ
-            name: type
-            widget: hidden
-          - label: Tytuł
-            name: title
-            widget: string
-          - label: Kolor
-            name: color
-            widget: 'select'
-            options: ['green', 'violet', 'pink', 'orange']
-          - label: Kolejność cennika
-            label_singular: kolejny cennik
-            name: prices
-            widget: list
-            fields:
-              - label: Nazwa cennika
-                name: title
-                widget: relation
-                collection: pricing
-                search_fields:
-                  - title
-                value_field: title
       - label: Grupy i plan dnia - kolejność
         name: pageGroups
         file: content/pages/grupy_i_plan_dnia/index.md
@@ -346,9 +320,6 @@ collections:
         name: images
         widget: list
         required: false
-        condition:
-          field: galleryType
-          equals: images
         field:
           name: image
           widget: image
@@ -356,9 +327,6 @@ collections:
         name: to
         widget: string
         required: false
-        condition:
-          field: galleryType
-          equals: video
   - name: users
     label: Zarządzaj osobami
     label_singular: osoba
@@ -413,29 +381,6 @@ collections:
         name: title
         widget: string
       - label: Bio
-        name: body
-        widget: markdown
-  - name: pricing
-    label: Zarządzaj cennikiem
-    label_singular: cennik
-    description: Tutaj można dodawać lub edytować cennik.
-    folder: content/pricing
-    create: true
-    filter:
-      field: type
-      value: pricing
-    slug: '{{slug}}'
-    editor:
-      preview: false
-    fields:
-      - label: Typ
-        name: type
-        widget: hidden
-        default: pricing
-      - label: Nazwa cennika
-        name: title
-        widget: string
-      - label: Treść
         name: body
         widget: markdown
   - name: group

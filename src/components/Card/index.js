@@ -11,7 +11,7 @@ const Card = ({ color, title, subtitle, icon, text, className }) => (
 				{subtitle && <Subtitle>{subtitle}</Subtitle>}
 			</Title>
 		)}
-		<Icon src={icon} />
+		<Icon src={icon} alt="" />
 		<Text dangerouslySetInnerHTML={{ __html: text }} />
 	</Wrapper>
 );

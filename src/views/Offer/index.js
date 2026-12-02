@@ -7,25 +7,27 @@ import { Wrapper, Text } from './styles';
 
 const Offer = ({ id }) => {
 	const { offer, icon } = useStaticQuery(graphql`
-    {
-      offer: markdownRemark(frontmatter: { type: { eq: "pageOffer" } }) {
-        html
-        frontmatter {
-          title
-          color
-        }
-      }
-      icon: file(relativePath: { eq: "mis.svg" }) {
-        publicURL
-      }
-    }
-  `);
+		{
+			offer: markdownRemark(frontmatter: { type: { eq: "pageOffer" } }) {
+				html
+				frontmatter {
+					title
+					color
+				}
+			}
+			icon: file(relativePath: { eq: "mis.svg" }) {
+				publicURL
+			}
+		}
+	`);
 
 	const { title, color } = offer.frontmatter;
 
 	return (
 		<SectionWrapper id={id}>
-			<SectionTitle bg={color}>{title}</SectionTitle>
+			<SectionTitle as="h1" bg={color}>
+				{title}
+			</SectionTitle>
 			<Wrapper bg="orange">
 				<Text
 					dangerouslySetInnerHTML={{ __html: offer.html }}

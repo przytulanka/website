@@ -5,5 +5,5 @@ export default {
 	semi: true,
 	singleQuote: true,
 	endOfLine: 'lf',
-	useTabs: false,
+	useTabs: true,
 };

@@ -10,29 +10,34 @@ import { Wrapper, RulesList } from './styles';
 
 const RulesTemplate = ({ data }) => {
 	const { title, color, rules } = data.markdownRemark.frontmatter;
+	const { slug } = data.markdownRemark.fields;
 
 	const [openItem, setOpenItem] = useState(null);
 	const [activeEl, setActiveEl] = useState(null);
 	const handleClick = (item, id) => {
-		setActiveEl(id);
-		setOpenItem(null);
-		if (item !== openItem) {
+		if (item === openItem) {
+			setOpenItem(null);
+			setActiveEl(null);
+		} else {
 			setOpenItem(item);
+			setActiveEl(id);
 		}
 	};
 
 	useEffect(() => {
-		if (activeEl) {
+		if (activeEl && openItem) {
 			const offset = getOffset('#navbar') + 30;
 			const destination = verticalPosition(`#${activeEl}`, offset);
 			window.scrollTo(0, destination);
 		}
-	});
+	}, [activeEl, openItem]);
 
 	return (
 		<Wrapper as={SectionWrapper}>
-			<SEO title={title} />
-			<SectionTitle bg={color}>{title}</SectionTitle>
+			<SEO title={title} pathname={`${slug}/`} />
+			<SectionTitle as="h1" bg={color}>
+				{title}
+			</SectionTitle>
 			<RulesList>
 				{rules.map(({ title: item }, index) => (
 					<Collapse
@@ -57,21 +62,24 @@ RulesTemplate.propTypes = {
 export default RulesTemplate;
 
 export const query = graphql`
-  query RulesTemplate($id: String!) {
-    markdownRemark(id: { eq: $id }) {
-      frontmatter {
-        title
-        color
-        rules {
-          title {
-            html
-            frontmatter {
-              title
-              color
-            }
-          }
-        }
-      }
-    }
-  }
+	query RulesTemplate($id: String!) {
+		markdownRemark(id: { eq: $id }) {
+			fields {
+				slug
+			}
+			frontmatter {
+				title
+				color
+				rules {
+					title {
+						html
+						frontmatter {
+							title
+							color
+						}
+					}
+				}
+			}
+		}
+	}
 `;

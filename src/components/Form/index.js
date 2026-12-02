@@ -17,6 +17,7 @@ import {
 	TextArea,
 	Send,
 	TextAreaWrapper,
+	RodoNote,
 } from './styles';
 
 const Form = () => {
@@ -25,6 +26,7 @@ const Form = () => {
 
 	const onSubmit = async e => {
 		e.preventDefault();
+		if (isLoading) return;
 		dispatch({ type: 'verifying' });
 		try {
 			await formHandler(state);
@@ -80,9 +82,10 @@ const Form = () => {
 						type="text"
 						name="name"
 						id="name"
+						autoComplete="name"
 						value={name}
 						onChange={onChange}
-						requied
+						required
 					/>
 				</InputWrapper>
 				<InputWrapper>
@@ -91,17 +94,19 @@ const Form = () => {
 						type="email"
 						name="email"
 						id="email"
+						autoComplete="email"
 						value={email}
 						onChange={onChange}
-						requied
+						required
 					/>
 				</InputWrapper>
 				<InputWrapper>
 					<Label htmlFor="phone"> telefon </Label>
 					<Input
-						type="text"
+						type="tel"
 						name="phone"
 						id="phone"
+						autoComplete="tel"
 						value={phone}
 						onChange={onChange}
 					/>
@@ -116,13 +121,20 @@ const Form = () => {
 					rows="5"
 					value={msg}
 					onChange={onChange}
+					required
 				/>
 			</TextAreaWrapper>
-			{err && <Error>{err}</Error>}
+			{err && <Error role="alert">{err}</Error>}
 			<SubmitWrapper>
-				<Send name="wyślij" type="submit">
-					{isLoading ? 'Wysyłam' : 'wyślij wiadomość'}
+				<Send name="wyślij" type="submit" disabled={isLoading}>
+					{isLoading ? 'Wysyłam...' : 'wyślij wiadomość'}
 				</Send>
+				<RodoNote>
+					Administratorem danych osobowych podanych w formularzu jest
+					Niepubliczne Przedszkole „Przytulanka” (ul. Kolbego 10b, 05-070
+					Sulejówek, e-mail: przedszkole@przedszkoleprzytulanka.pl). Dane
+					przetwarzane są wyłącznie w celu obsługi przesłanego zapytania.
+				</RodoNote>
 			</SubmitWrapper>
 		</FormWrapper>
 	);

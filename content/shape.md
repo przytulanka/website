@@ -11,14 +11,12 @@ socials:
   - title: ''
 users:
   - title: ''
-prices:
-  - title: ''
 groups:
   - title: ''
 rules:
   - title: ''
 refs:
-  - author: ''
+  - title: ''
 gallery:
   - title: ''
 ---

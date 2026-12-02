@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { graphql, useStaticQuery } from 'gatsby';
+import { graphql, Link, useStaticQuery } from 'gatsby';
 import Img from 'gatsby-image';
 
 import Slider from 'components/Slider';
@@ -15,9 +15,10 @@ const Newsfeed = ({ id }) => {
 				frontmatter {
 					color
 					images {
+						id
 						childImageSharp {
 							fluid(maxWidth: 1200, quality: 80) {
-								...GatsbyImageSharpFluid
+								...GatsbyImageSharpFluid_withWebp
 							}
 						}
 					}
@@ -26,7 +27,7 @@ const Newsfeed = ({ id }) => {
 			poster: file(name: { eq: "nowa_rekrutacja_2026" }) {
 				childImageSharp {
 					fluid(maxWidth: 900, quality: 80) {
-						...GatsbyImageSharpFluid
+						...GatsbyImageSharpFluid_withWebp
 					}
 				}
 			}
@@ -43,7 +44,7 @@ const Newsfeed = ({ id }) => {
 		<Wrapper as={SectionWrapper} id={id} bg={uppercaseFirstChar(color)}>
 			{poster?.childImageSharp?.fluid && (
 				<SliderWrapper>
-					<PosterLink href="https://www.przedszkoleprzytulanka.pl/#contact">
+					<PosterLink as={Link} to="/#contact">
 						<Img
 							fluid={poster.childImageSharp.fluid}
 							alt="Nowa rekrutacja - Przedszkole Przytulanka"

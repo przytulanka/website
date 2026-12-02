@@ -8,7 +8,7 @@ import { Wrapper, SocialItem, Icon, Text } from './styles';
 const ICON_LABELS = {
 	facebook: 'Facebook',
 	mail: 'Napisz e-mail',
-	mobile: 'Zadzwon',
+	mobile: 'Zadzwoń',
 };
 
 const Socials = ({ socials, className }) => (

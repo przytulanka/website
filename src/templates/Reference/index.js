@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import PropTypes from 'prop-types';
 import { graphql } from 'gatsby';
 
@@ -8,7 +8,8 @@ import ModalClose from 'components/ModalClose';
 import { PageWrapper, ModalReference, Signature } from './styles';
 
 const ReferenceTemplate = ({ data, location }) => {
-	const { author } = data.markdownRemark.frontmatter;
+	const { title } = data.markdownRemark.frontmatter;
+	const { slug } = data.markdownRemark.fields;
 	const text = data.markdownRemark.html;
 	const isModal = location?.state?.modal;
 
@@ -22,18 +23,34 @@ const ReferenceTemplate = ({ data, location }) => {
 		}
 	};
 
+	useEffect(() => {
+		if (!isModal) return undefined;
+		const handleKeyDown = e => {
+			if (e.key === 'Escape') {
+				handleModalClose();
+			}
+		};
+		window.addEventListener('keydown', handleKeyDown);
+		return () => window.removeEventListener('keydown', handleKeyDown);
+	}, [isModal]);
+
 	const content = (
 		<>
 			<SectionText dangerouslySetInnerHTML={{ __html: text }} />
-			<Signature>{author}</Signature>
+			<Signature as={isModal ? 'h2' : 'h1'}>{title}</Signature>
 		</>
 	);
 
 	if (isModal) {
 		return (
 			<>
-				<SEO Signature={author} />
-				<ModalReference onClick={handleBackdropClick}>
+				<SEO title={`Referencja — ${title}`} pathname={`${slug}/`} />
+				<ModalReference
+					role="dialog"
+					aria-modal="true"
+					aria-label={`Referencja — ${title}`}
+					onClick={handleBackdropClick}
+				>
 					<div>
 						<ModalClose color="green" onClick={handleModalClose} />
 						{content}
@@ -45,7 +62,7 @@ const ReferenceTemplate = ({ data, location }) => {
 
 	return (
 		<>
-			<SEO Signature={author} />
+			<SEO title={`Referencja — ${title}`} pathname={`${slug}/`} />
 			<PageWrapper>{content}</PageWrapper>
 		</>
 	);
@@ -63,15 +80,15 @@ ReferenceTemplate.propTypes = {
 export default ReferenceTemplate;
 
 export const query = graphql`
-  query ReferenceTemplate($id: String!) {
-    markdownRemark(id: { eq: $id }) {
-      html
-      fields {
-        slug
-      }
-      frontmatter {
-        author
-      }
-    }
-  }
+	query ReferenceTemplate($id: String!) {
+		markdownRemark(id: { eq: $id }) {
+			html
+			fields {
+				slug
+			}
+			frontmatter {
+				title
+			}
+		}
+	}
 `;

@@ -4,81 +4,92 @@ import PropTypes from 'prop-types';
 import { useStaticQuery, graphql } from 'gatsby';
 
 const SEO = ({ title, description, pathname, article }) => {
-	const { site, image, comfortaa } = useStaticQuery(graphql`
-    {
-      site {
-        siteMetadata {
-          defaultTitle: title
-          defaultDescription: description
-          siteUrl: url
-        }
-      }
-      image: file(relativePath: { eq: "logo.svg" }) {
-        publicURL
-      }
-      comfortaa: file(
-        relativePath: { eq: "comfortaa-v28-latin-ext_latin-regular.woff2" }
-      ) {
-        publicURL
-      }
-    }
-  `);
+	const { site, ogImage } = useStaticQuery(graphql`
+		{
+			site {
+				siteMetadata {
+					defaultTitle: title
+					defaultDescription: description
+					siteUrl: url
+				}
+			}
+			ogImage: file(name: { eq: "hero" }) {
+				childImageSharp {
+					resize(width: 1200, height: 630, cropFocus: CENTER, quality: 80) {
+						src
+					}
+				}
+			}
+		}
+	`);
 
 	const { defaultTitle, defaultDescription, siteUrl } = site.siteMetadata;
+	const normalizedPath = pathname || '/';
+	const fullTitle = title ? `${title} | Przytulanka` : defaultTitle;
+	const ogImageSrc = ogImage?.childImageSharp?.resize?.src || '';
 
 	const seo = {
-		title: title || defaultTitle,
-		titleTemplate: '%s | Przytulanka',
+		title: fullTitle,
 		description: description || defaultDescription,
-		image: `${siteUrl}${image.publicURL}`,
-		url: `${siteUrl}${pathname || '/'}`,
+		image: ogImageSrc ? `${siteUrl}${ogImageSrc}` : null,
+		url: `${siteUrl}${normalizedPath}`,
 		type: article ? 'article' : 'website',
 		html: {
 			lang: 'pl-PL',
 		},
 	};
 
+	const isHome = normalizedPath === '/';
+	const jsonLd = isHome
+		? {
+			'@context': 'https://schema.org',
+			'@type': 'Preschool',
+			name: 'Niepubliczne Przedszkole Klub Maluszka „Przytulanka”',
+			url: siteUrl,
+			image: seo.image,
+			description: defaultDescription,
+			telephone: ['+48506121072', '+48508347408'],
+			email: 'przedszkole@przedszkoleprzytulanka.pl',
+			address: {
+				'@type': 'PostalAddress',
+				streetAddress: 'ul. Kolbego 10b',
+				addressLocality: 'Sulejówek',
+				postalCode: '05-070',
+				addressCountry: 'PL',
+			},
+			geo: {
+				'@type': 'GeoCoordinates',
+				latitude: 52.240482531907524,
+				longitude: 21.268575255830775,
+			},
+			openingHoursSpecification: {
+				'@type': 'OpeningHoursSpecification',
+				dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+				opens: '07:30',
+				closes: '17:00',
+			},
+			sameAs: ['https://www.facebook.com/PrzedszkolePrzytulanka/'],
+		}
+		: null;
+
 	return (
-		<Helmet
-			title={seo.title}
-			titleTemplate={seo.titleTemplate}
-			htmlAttributes={seo.html}
-		>
+		<Helmet title={seo.title} htmlAttributes={seo.html}>
 			<meta name="description" content={seo.description} />
-			<meta name="image" content={seo.image} />
+			<link rel="canonical" href={seo.url} />
+			{seo.image && <meta name="image" content={seo.image} />}
 			<meta property="og:url" content={seo.url} />
 			<meta property="og:type" content={seo.type} />
 			<meta property="og:title" content={seo.title} />
 			<meta property="og:description" content={seo.description} />
-			<meta property="og:image" content={seo.image} />
-			<link
-				rel="preload"
-				as="font"
-				type="font/woff2"
-				href={comfortaa.publicURL}
-				crossOrigin
-			/>
-			<link
-				rel="stylesheet"
-				href="https://unpkg.com/leaflet@1.6.0/dist/leaflet.css"
-				integrity="sha512-xwE/Az9zrjBIphAcBb3F6JVqxf46+CDLwfLMHloNu6KEQCAWi6HcDUbeOfBIptF7tcCzusKFjFw2yuvEpDL9wQ=="
-				crossOrigin=""
-			/>
-			<link
-				rel="stylesheet"
-				href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.min.css"
-				integrity="sha512-17EgCFERpgZKcm0j0fEq1YCJuyAWdz9KUtv1EjVuaOz8pDnh/0nZxmU6BBXwaaxqoi9PQXnRWqlcDB027hgv9A=="
-				crossOrigin="anonymous"
-			/>
-			<link
-				rel="stylesheet"
-				href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css"
-				integrity="sha512-yHknP1/AwR+yx26cB1y0cjvQUMvEa2PFzt1c9LlS4pRQ5NOTZFWbhBig+X9G9eYW/8m0/4OXNx8pxJ6z57x0dw=="
-				crossOrigin="anonymous"
-			/>
+			{seo.image && <meta property="og:image" content={seo.image} />}
+			<meta property="og:locale" content="pl_PL" />
+			{jsonLd && (
+				<script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+			)}
 		</Helmet>
 	);
 };
+
 export default SEO;
 
 SEO.propTypes = {

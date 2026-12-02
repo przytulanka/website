@@ -4,42 +4,47 @@ import { graphql, useStaticQuery } from 'gatsby';
 import Gallery from 'components/Gallery';
 import { SectionWrapper, SectionTitle } from 'components/Share';
 import { dataFilter } from 'utils';
-import { VideoWrapper } from './styles';
+import { VisuallyHiddenTitle, VideoWrapper } from './styles';
 
 const GalleryView = () => {
 	const [ReactPlayer, setReactPlayer] = useState(null);
+	const { galleries } = useStaticQuery(graphql`
+		{
+			galleries: markdownRemark(frontmatter: { type: { eq: "pageGallery" } }) {
+				frontmatter {
+					gallery {
+						title {
+							id
+							fields {
+								slug
+							}
+							frontmatter {
+								...galleryFields
+							}
+						}
+					}
+				}
+			}
+		}
+	`);
+
+	const gallery = dataFilter(galleries, 'gallery');
+	const hasVideo = gallery.some(({ title }) => Boolean(title.frontmatter?.to));
 
 	useEffect(() => {
-		if (typeof window !== 'undefined') {
+		if (hasVideo && typeof window !== 'undefined') {
 			import('react-player').then(module => {
 				setReactPlayer(() => module.default);
 			});
 		}
-	}, []);
-	const { galleries } = useStaticQuery(graphql`
-    {
-      galleries: markdownRemark(frontmatter: { type: { eq: "pageGallery" } }) {
-        frontmatter {
-          gallery {
-            title {
-              id
-              fields {
-                slug
-              }
-              frontmatter {
-                ...galleryFields
-              }
-            }
-          }
-        }
-      }
-    }
-  `);
+	}, [hasVideo]);
 
-	const gallery = dataFilter(galleries, 'gallery');
 	if (!gallery.length) return null;
 	return (
 		<>
+			<VisuallyHiddenTitle>
+				Galeria zdjęć — Przedszkole Przytulanka
+			</VisuallyHiddenTitle>
 			{gallery.map(({ title }) => {
 				if (title.frontmatter?.images?.length) {
 					return (
@@ -62,14 +67,15 @@ const GalleryView = () => {
 							<SectionTitle bg={title.frontmatter.color}>
 								{title.frontmatter.title}
 							</SectionTitle>
-							<VideoWrapper
-								as={ReactPlayer}
-								url={title.frontmatter.to}
-								playing
-								controls
-								width="auto"
-								height="auto"
-							/>
+							{ReactPlayer && (
+								<VideoWrapper
+									as={ReactPlayer}
+									url={title.frontmatter.to}
+									controls
+									width="auto"
+									height="auto"
+								/>
+							)}
 						</SectionWrapper>
 					);
 				}

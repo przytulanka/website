@@ -1,15 +1,9 @@
-# Naglowki HTTP dla strony przedszkola.
+# Naglowki HTTP i przekierowania dla strony przedszkola.
 #
-# Wczesniej byly ustawione recznie w panelu Netlify, poza repozytorium - przez co
-# nie bylo ich widac w kodzie i nikt nie wiedzial, skad pochodza. Teraz sa tutaj,
-# pod kontrola wersji. Plik ma pierwszenstwo nad ustawieniami z panelu.
-#
-# Zmiana wzgledem poprzedniego stanu dotyczy wylacznie Referrer-Policy:
-# bylo "same-origin", ktore blokowalo ladowanie kafelkow mapy z OpenStreetMap
-# (ich polityka wymaga naglowka Referer i odrzuca zadania bez niego).
-# Jest "strict-origin-when-cross-origin" - domyslne zachowanie przegladarek:
-# do obcych domen wysyla sama nazwe domeny, bez sciezki podstrony.
-# Pozostale cztery naglowki sa przepisane bez zmian.
+# Domyslne naglowki na Netlify pochodza z auto-instalowanej wtyczki Essential Gatsby;
+# ten plik ma przed nimi pierwszenstwo i trzyma konfiguracje pod kontrola wersji.
+# Referrer-Policy = "strict-origin-when-cross-origin" jest wymagane m.in. przez
+# polityke OpenStreetMap (kafelki mapy wymagaja naglowka Referer).
 
 [[headers]]
   for = "/*"
@@ -19,4 +13,16 @@
     Strict-Transport-Security = "max-age=31536000"
     X-Content-Type-Options = "nosniff"
     X-Frame-Options = "DENY"
-    X-XSS-Protection = "1; mode=block"
+
+# Stary adres referencji (powstal z folderu o nazwie "-") -> czytelny slug
+[[redirects]]
+  from = "/-"
+  to = "/iwona_parafinczuk_i_tomasz_baluta/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/-/"
+  to = "/iwona_parafinczuk_i_tomasz_baluta/"
+  status = 301
+  force = true

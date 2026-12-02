@@ -15,6 +15,7 @@ const LeafletMap = ({ position, zoom, iconImg, className }) => {
 					const [leaflet, reactLeaflet] = await Promise.all([
 						import('leaflet'),
 						import('react-leaflet'),
+						import('leaflet/dist/leaflet.css'),
 					]);
 					setL(leaflet.default);
 					setMapComponents(reactLeaflet);
@@ -30,14 +31,14 @@ const LeafletMap = ({ position, zoom, iconImg, className }) => {
 		return (
 			<div
 				style={{
-					height: '400px',
+					height: '100%',
 					background: '#f0f0f0',
 					display: 'flex',
 					alignItems: 'center',
 					justifyContent: 'center',
 				}}
 			>
-				Loading map...
+				Ładowanie mapy...
 			</div>
 		);
 	}
@@ -61,10 +62,13 @@ const LeafletMap = ({ position, zoom, iconImg, className }) => {
 			center={position}
 			zoom={zoom}
 			className={className}
-			style={{ height: '400px', width: '100%' }}
+			style={{ height: '100%', width: '100%' }}
 			scrollWheelZoom={false}
 		>
-			<TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
+			<TileLayer
+				attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+				url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+			/>
 			<Marker position={position} icon={icon} />
 		</MapContainer>
 	);

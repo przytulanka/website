@@ -3,17 +3,19 @@ import React from 'react';
 import Slider from 'react-slick';
 import Img from 'gatsby-image';
 import PropTypes from 'prop-types';
+import 'slick-carousel/slick/slick.css';
+import 'slick-carousel/slick/slick-theme.css';
 import settings from './settings';
 
 import { SliderImage } from './styles';
 
 const Slick = ({ images, className, type }) => (
 	<Slider {...settings[type]} className={className}>
-		{images.map(image => (
+		{images.map((image, index) => (
 			<SliderImage
 				as={Img}
 				fluid={image.childImageSharp.fluid}
-				key={image.id}
+				key={image.id || `${type}-${index}`}
 			/>
 		))}
 	</Slider>

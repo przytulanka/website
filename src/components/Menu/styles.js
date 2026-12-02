@@ -19,18 +19,19 @@ export const MenuItem = styled.li`
 	flex: 1;
 
 	/* podświetlenie pozycji menu – działa dla WSZYSTKICH */
-	&:hover {
+	&:hover,
+	&:focus-within {
 		background: ${({ theme }) => theme.background.transparentDropdown};
 	}
 
 	/* a tu tylko rozwijamy dropdown, jeśli w ogóle jest ul w środku */
-	&:hover > ul {
+	&:hover > ul,
+	&:focus-within > ul {
 		display: block;
 		visibility: visible;
 		opacity: 1;
 	}
 `;
-
 
 export const MenuHeader = styled.span`
 	display: block;

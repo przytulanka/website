@@ -5,8 +5,12 @@ import Offer from 'views/Offer';
 
 const OfferPage = () => (
 	<>
-		<SEO title="Oferta" />
-		<Offer id="#offer" />
+		<SEO
+			title="Oferta"
+			description="Oferta edukacyjna i zajęcia specjalistyczne w Przedszkolu Przytulanka w Sulejówku — kameralne grupy, rytmika, angielski, logopeda i psycholog."
+			pathname="/oferta/"
+		/>
+		<Offer id="offer" />
 	</>
 );
 

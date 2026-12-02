@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import PropTypes from 'prop-types';
 import { graphql } from 'gatsby';
 import SEO from 'components/SEO';
@@ -22,14 +22,30 @@ const BioTemplate = ({ data, location }) => {
 		}
 	};
 
+	useEffect(() => {
+		if (!isModal) return undefined;
+		const handleKeyDown = e => {
+			if (e.key === 'Escape') {
+				handleModalClose();
+			}
+		};
+		window.addEventListener('keydown', handleKeyDown);
+		return () => window.removeEventListener('keydown', handleKeyDown);
+	}, [isModal]);
+
 	if (isModal) {
 		return (
 			<>
-				<SEO title={title} />
-				<ModalBio onClick={handleBackdropClick}>
+				<SEO title={title} pathname={`${slug}/`} />
+				<ModalBio
+					role="dialog"
+					aria-modal="true"
+					aria-label={title}
+					onClick={handleBackdropClick}
+				>
 					<div>
 						<ModalClose color={color} onClick={handleModalClose} />
-						<Bio title={title} cover={cover} text={text} />
+						<Bio title={title} cover={cover} text={text} headingAs="h2" />
 					</div>
 				</ModalBio>
 			</>
@@ -38,8 +54,15 @@ const BioTemplate = ({ data, location }) => {
 
 	return (
 		<>
-			<SEO title={title} />
-			<PageBio as={Bio} title={title} cover={cover} to={slug} text={text} />
+			<SEO title={title} pathname={`${slug}/`} />
+			<PageBio
+				as={Bio}
+				title={title}
+				cover={cover}
+				to={slug}
+				text={text}
+				headingAs="h1"
+			/>
 		</>
 	);
 };
@@ -56,23 +79,23 @@ BioTemplate.propTypes = {
 export default BioTemplate;
 
 export const query = graphql`
-  query BioTemplate($id: String!) {
-    markdownRemark(id: { eq: $id }) {
-      html
-      fields {
-        slug
-      }
-      frontmatter {
-        title
-        color
-        cover {
-          childImageSharp {
-            fixed(quality: 30, cropFocus: CENTER, width: 300, height: 300) {
-              ...GatsbyImageSharpFixed
-            }
-          }
-        }
-      }
-    }
-  }
+	query BioTemplate($id: String!) {
+		markdownRemark(id: { eq: $id }) {
+			html
+			fields {
+				slug
+			}
+			frontmatter {
+				title
+				color
+				cover {
+					childImageSharp {
+						fixed(quality: 80, cropFocus: CENTER, width: 300, height: 300) {
+							...GatsbyImageSharpFixed_withWebp
+						}
+					}
+				}
+			}
+		}
+	}
 `;

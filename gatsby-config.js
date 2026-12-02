@@ -5,7 +5,7 @@ module.exports = {
 	siteMetadata: {
 		title: 'Przedszkole Przytulanka w Sulejówku',
 		description:
-      'Małe grupy, ciepła i rodzinna atmosfera. Nie my tak twierdzimy, ale rodzice naszych dzieci :-) Przyjdź i sprawdź. Sulejówek, ul. Kolbego 10B. Zapraszamy!',
+			'Małe grupy, ciepła i rodzinna atmosfera. Nie my tak twierdzimy, ale rodzice naszych dzieci :-) Przyjdź i sprawdź. Sulejówek, ul. Kolbego 10B. Zapraszamy!',
 		url: 'https://www.przedszkoleprzytulanka.pl',
 		author: '@lasmedia',
 		// Rok z chwili budowania - wspolne zrodlo dla SSR i hydratacji (stopka).
@@ -14,18 +14,16 @@ module.exports = {
 	},
 	mapping: {
 		'MarkdownRemark.frontmatter.socials.title':
-      'MarkdownRemark.frontmatter.title',
+			'MarkdownRemark.frontmatter.title',
 		'MarkdownRemark.frontmatter.users.title':
-      'MarkdownRemark.frontmatter.title',
-		'MarkdownRemark.frontmatter.prices.title':
-      'MarkdownRemark.frontmatter.title',
+			'MarkdownRemark.frontmatter.title',
 		'MarkdownRemark.frontmatter.groups.title':
-      'MarkdownRemark.frontmatter.title',
+			'MarkdownRemark.frontmatter.title',
 		'MarkdownRemark.frontmatter.rules.title':
-      'MarkdownRemark.frontmatter.title',
+			'MarkdownRemark.frontmatter.title',
 		'MarkdownRemark.frontmatter.refs.title': 'MarkdownRemark.frontmatter.title',
 		'MarkdownRemark.frontmatter.gallery.title':
-      'MarkdownRemark.frontmatter.title',
+			'MarkdownRemark.frontmatter.title',
 	},
 	plugins: [
 		{
@@ -38,7 +36,6 @@ module.exports = {
 				pages: path.join(__dirname, 'src/pages'),
 				templates: path.join(__dirname, 'src/templates'),
 				utils: path.join(__dirname, 'src/utils'),
-				helpers: path.join(__dirname, 'src/helpers'),
 				views: path.join(__dirname, 'src/views'),
 			},
 		},
@@ -86,14 +83,14 @@ module.exports = {
 			resolve: 'gatsby-plugin-netlify-cms',
 			options: {
 				htmlTitle: 'Panel zarządzania',
-				htmlFavicon: (__dirname, 'src/assets/images/logo.png'),
+				htmlFavicon: path.join(__dirname, 'src/assets/images/logo.png'),
 			},
 		},
 		{
 			resolve: 'gatsby-plugin-manifest',
 			options: {
 				name: 'Strona przedszkola Przytulanka',
-				short_name: 'Przedszkola Przytulanka',
+				short_name: 'Przedszkole Przytulanka',
 				lang: 'pl',
 				start_url: '/',
 				background_color: '#6A1485',

@@ -1,9 +1,11 @@
 import styled from 'styled-components';
 
 export const MenuList = styled.ul`
-	height: 100vh;
+	min-height: calc(100vh - 60px);
+	max-height: calc(100vh - 60px);
 	margin: 0;
-	padding: 0.1em 0;
+	padding: 0.1em 0 3rem;
+	overflow-y: auto;
 	color: ${({ theme }) => theme.color.dark};
 	text-align: center;
 	list-style: none;
